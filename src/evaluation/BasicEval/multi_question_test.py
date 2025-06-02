@@ -9,9 +9,9 @@ from typing import Optional, List, Dict, Any
 
 usage_guide = '''
 参数说明
-- `--file`: file文件路径 (默认: ./riscv-privileged.pdf)
-- `--questions`: 测试问题JSON文件路径 (默认: ./test_questions.json)
-- `--results`: 测试结果保存路径 (默认: ./test_results.json)
+- `--file`: file文件路径 (默认: ./file/riscv-privileged.pdf)
+- `--questions`: 测试问题JSON文件路径 (默认: ./questions/test_questions.json)
+- `--results`: 测试结果保存路径 (默认: ./results/test_results.json)
 - `--api-base`: API服务器地址 (默认: http://127.0.0.1:8777)
 - `--api-key`: API密钥 (默认: your_api_key)
 - `--user-id`: 用户ID (默认: rx01)
@@ -33,7 +33,7 @@ JSON格式，包含问题字符串:
 # 获取当前脚本的绝对路径
 current_script_path = os.path.abspath(__file__)
 # 将项目根目录添加到sys.path
-root_dir = os.path.dirname(os.path.dirname(os.path.dirname(current_script_path)))
+root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(current_script_path))))
 sys.path.append(root_dir)
 
 from src.configs.configs import DEFAULT_API_BASE, DEFAULT_API_KEY
@@ -323,11 +323,11 @@ async def main():
     import argparse
     
     parser = argparse.ArgumentParser(description='Run system test for knowledge base QA')
-    parser.add_argument('--file', type=str, default='./riscv-privileged.pdf',
+    parser.add_argument('--file', type=str, default='./file/riscv-privileged.pdf',
                         help='Path to file')
-    parser.add_argument('--questions', type=str, default='./test_questions.json',
+    parser.add_argument('--questions', type=str, default='./questions/test_questions.json',
                         help='Path to questions JSON file')
-    parser.add_argument('--results', type=str, default='./test_results.json',
+    parser.add_argument('--results', type=str, default='./results/test_results.json',
                         help='Path to save results JSON file')
     parser.add_argument('--api-base', type=str, default=DEFAULT_API_BASE,
                         help='API base URL')
